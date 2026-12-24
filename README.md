@@ -1,6 +1,6 @@
-# Vexora AI — 11 Production-Ready Free AI Agent Skills
+# Vexora AI — 12 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **11 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **12 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
 - **Agensi.io Storefront (45 Free Skills):** https://www.agensi.io/creators/mohammad-nazir
 
@@ -16,6 +16,7 @@ A curated open-source collection of **11 zero-cost ($0.00) enterprise AI Agent S
 | `multi-timeframe-stock-crypto-forex-scanner` | README.md, SKILL.md, app.py | [Open Skill](./skills/multi-timeframe-stock-crypto-forex-scanner/SKILL.md) |
 | `mcp-server-builder-security-governor` | README.md, SKILL.md, app.py | [Open Skill](./skills/mcp-server-builder-security-governor/SKILL.md) |
 | `prompt-engineer-meta-skill-creator-pro` | README.md, SKILL.md, app.py | [Open Skill](./skills/prompt-engineer-meta-skill-creator-pro/SKILL.md) |
+| `ai-skill-prompt-supply-chain-security-vetter` | README.md, SKILL.md, app.py, ci.yml | [Open Skill](./skills/ai-skill-prompt-supply-chain-security-vetter/SKILL.md) |
 | `senior-grade-coding-verification-protocol` | README.md, SKILL.md, app.py | [Open Skill](./skills/senior-grade-coding-verification-protocol/SKILL.md) |
 | `ecommerce-listing-seo-ad-creative-generator` | README.md, SKILL.md, app.py | [Open Skill](./skills/ecommerce-listing-seo-ad-creative-generator/SKILL.md) |
 | `multi-agent-ebook-course-digital-product-factory` | README.md, SKILL.md, app.py | [Open Skill](./skills/multi-agent-ebook-course-digital-product-factory/SKILL.md) |
