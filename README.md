@@ -1,15 +1,16 @@
-# Vexora AI — 53 Production-Ready Free AI Agent Skills
+# Vexora AI — 54 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **53 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **54 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
 - **Agensi.io Storefront:** https://www.agensi.io/creators/mohammad-nazir
 - **ClawHub Storefront:** https://clawhub.ai/mohammadn12
 - **Install All via skills.sh:** `npx -y skills add mohammadn12/vexora-ai-skills --all -y`
 
-## Included Skills (53)
+## Included Skills (54)
 
 | Skill Folder | Files Included | Spec |
 | --- | --- | --- |
+| `agents-md-claude-md-cursorrules-auto-architect` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/agents-md-claude-md-cursorrules-auto-architect/SKILL.md) |
 | `ai-skill-prompt-supply-chain-security-vetter` | README.md, SKILL.md, app.py, ci.yml | [Open Skill](./skills/ai-skill-prompt-supply-chain-security-vetter/SKILL.md) |
 | `ai-voice-receptionist-missed-call-handler` | README.md, SKILL.md, app.py | [Open Skill](./skills/ai-voice-receptionist-missed-call-handler/SKILL.md) |
 | `ai-writing-humanizer-natural-prose-rewriter` | README.md, SKILL.md, app.py | [Open Skill](./skills/ai-writing-humanizer-natural-prose-rewriter/SKILL.md) |
