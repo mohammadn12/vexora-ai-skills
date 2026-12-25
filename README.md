@@ -1,12 +1,12 @@
-# Vexora AI — 52 Production-Ready Free AI Agent Skills
+# Vexora AI — 53 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **52 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **53 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
-- **Agensi.io Storefront (53 Free Skills):** https://www.agensi.io/creators/mohammad-nazir
+- **Agensi.io Storefront:** https://www.agensi.io/creators/mohammad-nazir
 - **ClawHub Storefront:** https://clawhub.ai/mohammadn12
 - **Install All via skills.sh:** `npx -y skills add mohammadn12/vexora-ai-skills --all -y`
 
-## Included Skills (52)
+## Included Skills (53)
 
 | Skill Folder | Files Included | Spec |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ A curated open-source collection of **52 zero-cost ($0.00) enterprise AI Agent S
 | `shipsafe-security-auditor` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/shipsafe-security-auditor/SKILL.md) |
 | `sprintpilot-meeting-extractor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/sprintpilot-meeting-extractor/SKILL.md) |
 | `sqlshield-migration-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/sqlshield-migration-auditor/SKILL.md) |
+| `systematic-debugging-root-cause-bug-to-pr-engine` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/systematic-debugging-root-cause-bug-to-pr-engine/SKILL.md) |
 | `techseo-site-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/techseo-site-auditor/SKILL.md) |
 | `testpilot-unit-test-architect` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/testpilot-unit-test-architect/SKILL.md) |
 | `tokenaudit-design-system-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/tokenaudit-design-system-auditor/SKILL.md) |
