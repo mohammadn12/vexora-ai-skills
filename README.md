@@ -1,12 +1,12 @@
-# Vexora AI — 56 Production-Ready Free AI Agent Skills
+# Vexora AI — 57 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **56 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **57 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
 - **Agensi.io Storefront:** https://www.agensi.io/creators/mohammad-nazir
 - **ClawHub Storefront:** https://clawhub.ai/mohammadn12
 - **Install All via skills.sh:** `npx -y skills add mohammadn12/vexora-ai-skills --all -y`
 
-## Included Skills (56)
+## Included Skills (57)
 
 | Skill Folder | Files Included | Spec |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ A curated open-source collection of **56 zero-cost ($0.00) enterprise AI Agent S
 | `self-improving-agent-memory-mistake-prevention-engine` | README.md, SKILL.md, app.py | [Open Skill](./skills/self-improving-agent-memory-mistake-prevention-engine/SKILL.md) |
 | `senior-grade-coding-verification-protocol` | README.md, SKILL.md, app.py | [Open Skill](./skills/senior-grade-coding-verification-protocol/SKILL.md) |
 | `shipsafe-security-auditor` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/shipsafe-security-auditor/SKILL.md) |
+| `soc2-hipaa-iso-27001-compliance-evidence-auditor` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/soc2-hipaa-iso-27001-compliance-evidence-auditor/SKILL.md) |
 | `sprintpilot-meeting-extractor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/sprintpilot-meeting-extractor/SKILL.md) |
 | `sqlshield-migration-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/sqlshield-migration-auditor/SKILL.md) |
 | `systematic-debugging-root-cause-bug-to-pr-engine` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/systematic-debugging-root-cause-bug-to-pr-engine/SKILL.md) |
