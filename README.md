@@ -1,12 +1,12 @@
-# Vexora AI — 57 Production-Ready Free AI Agent Skills
+# Vexora AI — 58 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **57 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **58 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
 - **Agensi.io Storefront:** https://www.agensi.io/creators/mohammad-nazir
 - **ClawHub Storefront:** https://clawhub.ai/mohammadn12
 - **Install All via skills.sh:** `npx -y skills add mohammadn12/vexora-ai-skills --all -y`
 
-## Included Skills (57)
+## Included Skills (58)
 
 | Skill Folder | Files Included | Spec |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ A curated open-source collection of **57 zero-cost ($0.00) enterprise AI Agent S
 | `ai-writing-humanizer-natural-prose-rewriter` | README.md, SKILL.md, app.py | [Open Skill](./skills/ai-writing-humanizer-natural-prose-rewriter/SKILL.md) |
 | `animated-svg-html-explainer-saas-launch-video-builder` | README.md, SKILL.md, app.py | [Open Skill](./skills/animated-svg-html-explainer-saas-launch-video-builder/SKILL.md) |
 | `ats-match-pro-resume-architect` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/ats-match-pro-resume-architect/SKILL.md) |
+| `backtest-portfolio-risk-engine-trading-strategies` | README.md, SKILL.md, app.py, ci.yml | [Open Skill](./skills/backtest-portfolio-risk-engine-trading-strategies/SKILL.md) |
 | `browser-qa-playwright-e2e-flow-test-generator` | README.md, SKILL.md, app.py | [Open Skill](./skills/browser-qa-playwright-e2e-flow-test-generator/SKILL.md) |
 | `bundlediet-nextjs-perf-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/bundlediet-nextjs-perf-auditor/SKILL.md) |
 | `ciguard-github-actions-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/ciguard-github-actions-auditor/SKILL.md) |
