@@ -1,12 +1,12 @@
-# Vexora AI — 54 Production-Ready Free AI Agent Skills
+# Vexora AI — 55 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **54 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **55 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
 - **Agensi.io Storefront:** https://www.agensi.io/creators/mohammad-nazir
 - **ClawHub Storefront:** https://clawhub.ai/mohammadn12
 - **Install All via skills.sh:** `npx -y skills add mohammadn12/vexora-ai-skills --all -y`
 
-## Included Skills (54)
+## Included Skills (55)
 
 | Skill Folder | Files Included | Spec |
 | --- | --- | --- |
@@ -64,6 +64,7 @@ A curated open-source collection of **54 zero-cost ($0.00) enterprise AI Agent S
 | `tokentrim-llm-cost-optimizer` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/tokentrim-llm-cost-optimizer/SKILL.md) |
 | `uicraft-wcag-design-auditor` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/uicraft-wcag-design-auditor/SKILL.md) |
 | `vakil-copilot-india` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/ | [Open Skill](./skills/vakil-copilot-india/SKILL.md) |
+| `zero-cost-local-rag-sqlite-fts5-knowledge-base` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/zero-cost-local-rag-sqlite-fts5-knowledge-base/SKILL.md) |
 
 ## License
 MIT License — 100% free and open-source.
