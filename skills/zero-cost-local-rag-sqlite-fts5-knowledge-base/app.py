@@ -46,6 +46,13 @@ def redact_secrets(text: str) -> str:
 
 
 def _is_excluded(path: Path, root: Path) -> bool:
+    if path.is_symlink():
+        return True
+    try:
+        resolved = path.resolve()
+        resolved.relative_to(root.resolve())
+    except ValueError:
+        return True
     try:
         rel = path.relative_to(root)
     except ValueError:
@@ -153,7 +160,7 @@ def index_path(
         base_root = root.parent
     else:
         base_root = root
-        for cur_root, dirs, files in os.walk(root):
+        for cur_root, dirs, files in os.walk(root, followlinks=False):
             cur_p = Path(cur_root)
             dirs[:] = [d for d in dirs if not _is_excluded(cur_p / d, root)]
             for fname in sorted(files):

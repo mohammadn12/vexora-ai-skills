@@ -32,7 +32,7 @@ CONTROLS = [
         "framework": "soc2",
         "standard": "SOC2 CC6.6",
         "description": "Check for TLS configuration, HTTPS enforcement, or secure transport settings.",
-        "target_files": ["nginx.conf", "ssl.conf", "tls.conf", "Caddyfile", "cert.pem", "server.js", "main.py"],
+        "target_files": ["nginx.conf", "ssl.conf", "tls.conf", "Caddyfile", "server.js", "main.py"],
         "fallback_patterns": ["https", "tls", "ssl", "strict-transport-security", "ssl_certificate"]
     },
     {
@@ -110,11 +110,14 @@ CONTROLS = [
 ]
 
 # --- PRIVACY & SECURITY GUARDS ---
-FORBIDDEN_PATTERNS = [".env", ".env.local", ".env.production", ".pem", ".key", "id_rsa", "id_ed25519"]
+FORBIDDEN_EXTENSIONS = {".pem", ".key", ".p12", ".pfx", ".jks"}
+FORBIDDEN_NAMES = {"id_rsa", "id_ed25519", "id_ecdsa", ".env"}
 
 def is_safe_path(base_path: pathlib.Path, target_path: pathlib.Path) -> bool:
-    """Ensure target path resides within base path (prevent path traversal)."""
+    """Ensure target path is not a symlink and resides within base path."""
     try:
+        if target_path.is_symlink():
+            return False
         resolved_base = base_path.resolve()
         resolved_target = target_path.resolve()
         return resolved_target.is_relative_to(resolved_base)
@@ -122,13 +125,12 @@ def is_safe_path(base_path: pathlib.Path, target_path: pathlib.Path) -> bool:
         return False
 
 def contains_forbidden_secret(file_path: pathlib.Path) -> bool:
-    """Strictly verify file name does not match forbidden secret/env patterns."""
+    """Strictly verify file name/extension does not match forbidden secret/env/key patterns."""
     name_lower = file_path.name.lower()
-    for pattern in FORBIDDEN_PATTERNS:
-        if pattern.startswith("*") and name_lower.endswith(pattern[1:]):
-            return True
-        elif name_lower == pattern.lower() or name_lower.startswith(".env"):
-            return True
+    if name_lower.startswith(".env") or name_lower in FORBIDDEN_NAMES:
+        return True
+    if file_path.suffix.lower() in FORBIDDEN_EXTENSIONS:
+        return True
     return False
 
 # --- AUDIT ENGINE ---
@@ -152,7 +154,7 @@ def audit_repository(repo_path: str, framework: str = "all") -> Dict[str, Any]:
     repo_files: List[pathlib.Path] = []
     file_contents_cache: Dict[str, str] = {}
 
-    for root, dirs, files in os.walk(base_dir):
+    for root, dirs, files in os.walk(base_dir, followlinks=False):
         # Skip hidden directories like .git or node_modules for performance & hygiene
         dirs[:] = [d for d in dirs if not d.startswith('.git') and d != 'node_modules' and d != '__pycache__']
         for file in files:

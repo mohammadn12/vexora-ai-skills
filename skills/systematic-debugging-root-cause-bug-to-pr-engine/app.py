@@ -131,6 +131,8 @@ def parse_stack_trace(raw_trace: str) -> Dict[str, Any]:
     js_frame = re.compile(r"at\s+(?:([^\s(]+)\s+\()?([^():\s]+):(\d+)(?::\d+)?\)?")
     # Java frames: at com.pkg.Class.method(File.java:42)
     java_frame = re.compile(r"at\s+([\w.$]+)\(([^():]+):(\d+)\)")
+    # Go frames: /path/file.go:42 +0x...
+    go_frame = re.compile(r"([^\s:]+\.go):(\d+)")
 
     for ln in lines:
         m_py = py_frame.search(ln)
@@ -140,6 +142,10 @@ def parse_stack_trace(raw_trace: str) -> Dict[str, Any]:
         m_java = java_frame.search(ln)
         if m_java:
             frames.append({"file": m_java.group(2), "line": int(m_java.group(3)), "function": m_java.group(1).strip()})
+            continue
+        m_go = go_frame.search(ln)
+        if m_go:
+            frames.append({"file": m_go.group(1), "line": int(m_go.group(2)), "function": "<go-frame>"})
             continue
         m_js = js_frame.search(ln)
         if m_js:
@@ -253,14 +259,14 @@ def generate_pr_rca(
         f"- **Protocol:** 4-Phase Systematic Debugging (Reproduce -> Isolate -> Fix + Test -> Verify)\n\n"
         f"## 1. Root Cause\n{redact_secrets(root_cause)}\n\n"
         f"## 2. Minimal Fix Summary\n{redact_secrets(fix_summary)}\n\n"
-        f"## 3. Verification & Regression Proof\n"
-        f"- **Command Executed:** `{redact_secrets(verification)}`\n"
-        f"- **Status:** Verified PASS after fix; regression test added.\n\n"
-        f"## 4. Pre-Merge Checklist\n"
-        f"- [x] Failure reproduced prior to patching\n"
-        f"- [x] Secrets & tokens scrubbed from all logs/tracebacks\n"
-        f"- [x] Minimal regression test verified passing\n"
-        f"- [x] Full syntax & unit test suite green\n"
+        f"## 3. Verification & Regression Plan\n"
+        f"- **Verification Command:** `{redact_secrets(verification)}`\n"
+        f"- **Status:** Pending reviewer / CI verification (attach command output below).\n\n"
+        f"## 4. Pre-Merge Checklist (Complete Before Merging)\n"
+        f"- [ ] Failure reproduced prior to patching\n"
+        f"- [ ] Secrets & tokens scrubbed from all logs/tracebacks\n"
+        f"- [ ] Minimal regression test verified passing in CI\n"
+        f"- [ ] Full syntax & unit test suite green\n"
     )
 
 
