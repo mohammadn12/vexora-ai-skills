@@ -1,6 +1,10 @@
 ---
 name: inboxguard-email-deliverability
 description: Cold email spam-word, deliverability, and DNS alignment auditor — scores subject lines and bodies 0-100 against Google/Yahoo rules, removes spam triggers, and rewrites high-reply plain-text outreach.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # InboxGuard — Cold Email Deliverability & Spam Auditor
@@ -32,3 +36,13 @@ python scripts/email_deliverability.py \
 2. Tighten subject to **3–6 natural words** (`<= 50 chars`) and body to **50–90 words** with **0 links** on touch #1.
 3. End with a low-friction, interest-based CTA (e.g., *"Worth a quick 2-minute look?"*) + polite opt-out line.
 4. Re-run `email_deliverability.py` on the rewritten version to confirm `PRIMARY_INBOX_READY` (`>= 85/100`).
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** Static email deliverability & DNS SPF/DKIM/DMARC record analyzer; optional DNS lookup only on user-specified domains.
+
+
+
+

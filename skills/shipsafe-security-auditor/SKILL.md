@@ -1,6 +1,10 @@
 ---
 name: shipsafe-security-auditor
 description: Local-first code security and pre-deploy secret scanner for Next.js, React, Node.js, and Python repos — catches leaked API keys, OWASP bugs, and .env risks offline with exact file:line fixes.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # ShipSafe — Local-First Code Security & Pre-Deploy Auditor
@@ -62,3 +66,13 @@ Always deliver:
 - **Ship-Readiness Score:** `XX / 100` (`verdict`) + Files Scanned
 - **Findings Table:** `Severity | Rule | File:Line | Issue | Exact Fix`
 - **Immediate Action Checklist:** Top 3 concrete fixes (plus key rotation warning if any `CRITICAL` secret was found).
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline read-only static security scanner; matched secret values are automatically redacted before output.
+
+
+
+

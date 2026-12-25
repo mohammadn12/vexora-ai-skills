@@ -1,6 +1,10 @@
 ---
 name: testpilot-unit-test-architect
 description: Auto-detects pytest, vitest, jest, playwright, or go test in any repository, finds untested source files and public functions, and guides high-signal unit test generation until tests pass.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # TestPilot — Auto-Detect Unit Test Architect
@@ -47,3 +51,13 @@ For the top 1–3 `HIGH` priority targets (or the file requested by the user):
 
 1. Run the detected test command (e.g., `pytest -q`, `npx vitest run`, `npx jest`, or `go test ./...`) and confirm **0 failures**.
 2. Re-run `python scripts/detect_test_suite.py --path .` to show the improved `test_hygiene_score`.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline read-only test-suite detector and test architecture guide.
+
+
+
+

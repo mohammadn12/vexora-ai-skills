@@ -1,12 +1,16 @@
 ---
 name: instant-lead-qualifier-meeting-booker
 description: Enterprise-grade AI lead qualification and meeting booking skill for Agensi.io executing 60s warm greetings, BANT framework qualification, objection handling, and spam/low-budget filtering.
-version: 1.1.0
+version: 1.0.1
 tags: [lead-qualification, b2b-sales, bant, meeting-booker, agensi-standard, self-healing-complete]
 triggers:
   - inbound_webhook_received
   - chat_session_started
   - email_inbound_lead
+allowed-tools:
+  - Read
+  - Write
+  - Bash(python3 *)
 ---
 
 # Instant AI Lead Qualifier & Meeting Booker (Enterprise Edition)
@@ -99,3 +103,12 @@ Upon completion of the BANT sequence, evaluate the lead score:
   - *Action:* Add to automated nurture sequence and send a value-add case study PDF.
 - **Cold / Unqualified:** Fails multiple BANT criteria.
   - *Action:* Gracefully close conversation and log tag `status: unqualified`.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Write, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline BANT/MEDDIC lead scoring CLI and calendar link formatter.
+
+
+

@@ -1,6 +1,10 @@
 ---
 name: logsleuth-crash-analyzer
 description: Parse server logs and stack traces locally to cluster error signatures, detect 5xx spikes, compute p95 latency, and pinpoint root causes with a 0-100 Stability Score.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # LogSleuth — Crash Log, Stack-Trace & Error Spike Analyzer
@@ -27,3 +31,13 @@ Turn noisy megabyte-sized server logs into a clean incident brief in seconds. Lo
 ## Safety & Privacy
 - 100% offline/local execution; zero external network requests.
 - Never paste raw secrets or bearer tokens found in logs into external issue trackers—redact them first.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline read-only log and stack-trace analyzer; avoid pasting raw credentials in logs.
+
+
+
+

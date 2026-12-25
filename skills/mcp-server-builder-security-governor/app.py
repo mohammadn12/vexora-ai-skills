@@ -416,20 +416,14 @@ class SelfTestRunner:
             print(f"[-] Test 3 FAILED: {e}")
             traceback.print_exc()
 
-        # Test 4: MCP Server Scaffolder
+        # Test 4: MCP Server Scaffolder (isolated temp directory)
         try:
-            test_dir = Path("./test_scaffold_output")
-            scaffolded_path = MCPServerScaffolder.scaffold_project(str(test_dir), "demo_server")
-            assert (scaffolded_path / "mcp_manifest.json").exists()
-            assert (scaffolded_path / "README.md").exists()
-            
-            # Cleanup test directory
-            for p in scaffolded_path.glob("*"):
-                p.unlink()
-            scaffolded_path.rmdir()
-            if test_dir.exists():
-                test_dir.rmdir()
-                
+            import tempfile
+            with tempfile.TemporaryDirectory(prefix="vexora_mcp_test_") as tmpdir:
+                scaffolded_path = MCPServerScaffolder.scaffold_project(tmpdir, "demo_server")
+                assert (scaffolded_path / "mcp_manifest.json").exists()
+                assert (scaffolded_path / "README.md").exists()
+
             print("[+] Test 4 (MCP Server Scaffolder) PASSED.")
             tests_passed += 1
         except Exception as e:

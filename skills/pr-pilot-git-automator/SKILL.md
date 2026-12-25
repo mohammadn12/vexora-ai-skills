@@ -1,6 +1,12 @@
 ---
 name: pr-pilot-git-automator
 description: Automate Conventional Commits, GitHub PR descriptions, PR Risk Scores (0-100), and release changelogs from local git diffs — flags auth/schema risks and missing tests before merge.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
+  - Bash(git diff *)
+  - Bash(git status *)
 ---
 
 # PR-Pilot — Git Commit, PR Risk & Changelog Automator
@@ -54,3 +60,13 @@ Return all three sections cleanly formatted:
    - `## Files Changed` (grouped logically with `+added / -deleted`)
    - `## Reviewer & Testing Checklist`
 3. **Release Changelog Entry:** 1–3 user-facing bullets formatted for `CHANGELOG.md` / GitHub Releases.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *), Bash(git diff *), Bash(git status *)`
+- **Execution & Privacy Disclosure:** 100% offline read-only git diff analyzer; never pushes or modifies remote branches without explicit user approval.
+
+
+
+

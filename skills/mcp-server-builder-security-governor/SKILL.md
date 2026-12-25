@@ -1,7 +1,7 @@
 ---
 name: mcp-server-builder-security-governor
 description: Enterprise-grade Model Context Protocol (MCP) server scaffolder, JSON-RPC 2.0 runtime validator, tool-poisoning defense system, and least-privilege security governor for Agensi.io.
-version: 1.0.0
+version: 1.0.1
 tags: [mcp, security, backend, json-rpc, enterprise, api, governance]
 triggers:
   - "build mcp server"
@@ -9,6 +9,10 @@ triggers:
   - "generate mcp tool schema"
   - "mcp governance"
   - "model context protocol server"
+allowed-tools:
+  - Read
+  - Write
+  - Bash(python3 *)
 ---
 
 # MCP Server Builder & Security Governor
@@ -54,3 +58,13 @@ When executing this skill:
 2. Invoke the standalone Python 3 MCP Server Scaffolder & Security Governor CLI (`app.py`) to generate compliant server templates and audit existing manifests.
 3. Validate output files against the 5-stage protocol and present the final security score (0-100) and `mcp.json` configuration.
 4. Ensure zero placeholders (`TODO`, `TBD`, `pass`) exist in generated production code.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Write, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline MCP JSON-RPC 2.0 scaffolder and static security auditor.
+
+
+
+

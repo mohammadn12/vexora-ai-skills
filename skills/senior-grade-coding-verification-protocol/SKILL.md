@@ -1,7 +1,7 @@
 ---
 name: senior-grade-coding-verification-protocol
 description: Deterministic 6-gate senior engineering lifecycle protocol for ultra-reliable, production-grade coding, static AST analysis, anti-hallucination verification, and automated regression sign-off.
-version: 1.1.0
+version: 1.0.1
 category: Agents & Orchestration / Code Quality & Review
 author: Vexora AI
 tags: [coding, verification, ast-analysis, security, git-lifecycle, zero-hallucination, self-healing]
@@ -12,6 +12,9 @@ triggers:
   - "review PR"
   - "implement feature"
   - "code quality check"
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # Senior-Grade Coding & Verification Protocol
@@ -89,3 +92,12 @@ Every completed coding task MUST end with a concise Verification Block:
 - **Gate 4 (AST & Security Scan):** Readiness Score (`/100`) and finding count.
 - **Gate 5 (Tests Executed):** Exact command run and observed pass/fail count.
 - **Known Limitations / Follow-Ups:** Any remaining edge cases or explicit `None`.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline code-verification protocol and static `py_compile`/AST checker.
+
+
+

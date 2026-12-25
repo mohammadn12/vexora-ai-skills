@@ -1,6 +1,10 @@
 ---
 name: regexdoctor-redos-debugger
 description: Debug regular expressions locally, detect catastrophic ReDoS backtracking patterns, benchmark adversarial inputs, and verify positive/negative test cases.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # RegexDoctor — Local Regex Debugger, ReDoS Safety & Test-Case Verifier
@@ -19,3 +23,13 @@ Never ship a broken or CPU-freezing regular expression to production. RegexDocto
    ```
 2. Inspect the **0–100 Regex Safety Score**, verdict (`SAFE_AND_VERIFIED`, `NEEDS_HARDENING`, or `REDOS_DANGER`), `probe_elapsed_ms`, and `test_cases`.
 3. If `REDOS_DANGER` or test failures appear, rewrite the regex using linear-time negated character classes (`[^...]+`), explicit bounds (`{1,64}`), and anchors (`^...$`), then re-run `regex_doctor.py` until it scores `SAFE_AND_VERIFIED`.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline read-only regular-expression ReDoS complexity analyzer.
+
+
+
+

@@ -1,7 +1,7 @@
 ---
 name: multi-agent-ebook-course-digital-product-factory
 description: Transforms any niche idea into a publish-ready eBook, structured mini-course curriculum, and Gumroad/Lemon Squeezy launch kit at $0.00 cost. Features an explicit 5-stage editorial pipeline, anti-plagiarism guardrails, and zero-hallucination verification.
-version: 1.0.0
+version: 1.0.1
 category: Digital Products / Education & Learning / Writing & Content
 author: EMP-17 (Prompt & Skill Engineer)
 cost: $0.00
@@ -9,6 +9,10 @@ triggers:
   - "create an ebook and course about [topic]"
   - "build a digital product factory package for [niche]"
   - "generate a complete course syllabus and ebook outline for [idea]"
+allowed-tools:
+  - Read
+  - Write
+  - Bash(python3 *)
 ---
 
 # SKILL: Multi-Agent eBook, Course & Digital Product Factory
@@ -73,3 +77,12 @@ CRITICAL CONSTRAINT: Do NOT use triple-backtick code fences inside this document
 2. **Fact Verification:** If citing specific industry statistics, historical dates, or technical APIs, explicitly flag them with [VERIFY: reason] if direct real-time verification is unavailable, or stick to foundational, timeless principles.
 3. **No Placeholders:** Never use placeholder text like `[Insert chapter 3 text here]` or `[Coming soon]`. Every section must be fully written out to publication standard.
 4. **Tone Consistency:** Maintain an authoritative, encouraging, pragmatic, and direct tone throughout all generated assets.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Write, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** Role split: the AI agent performs research, drafting, and editorial review; the bundled offline `app.py` CLI compiles the agent-authored JSON into HTML eBook, Markdown syllabus, and JSON telemetry manifest.
+
+
+

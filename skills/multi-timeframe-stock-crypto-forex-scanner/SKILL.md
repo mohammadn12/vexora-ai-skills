@@ -1,7 +1,7 @@
 ---
 name: multi-timeframe-stock-crypto-forex-scanner
 description: Professional-grade technical analysis and trade setup generator across 15m, 1H, 4H, and 1D timeframes for stocks, cryptocurrencies, and forex pairs with strict risk guardrails.
-version: 1.1.0
+version: 1.0.1
 category: Trading & Investing
 tags:
   - technical-analysis
@@ -18,6 +18,9 @@ triggers:
 model_compatibility:
   - gemini-3.5-flash-lite
   - open-source-llms-v3
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # Multi-Timeframe Stock, Crypto & Forex Scanner SKILL.md
@@ -80,3 +83,10 @@ To ingest multi-timeframe OHLCV market data (15m, 1H, 4H, 1D), execute determini
 ---
 
 ## Example Execution Output Template
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline technical-indicator scanner (RSI/MACD/EMA/VWAP); educational analysis only, not financial advice.
+

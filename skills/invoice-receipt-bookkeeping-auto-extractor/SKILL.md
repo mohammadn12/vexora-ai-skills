@@ -1,7 +1,7 @@
 ---
 name: invoice-receipt-bookkeeping-auto-extractor
 description: Enterprise Accounts Payable (AP) and bookkeeping automation skill that extracts structured financial data from raw invoices and receipts using exact Decimal arithmetic, auto-classifies expenses into standard General Ledger categories, verifies subtotal plus tax equals total reconciliation, detects duplicate invoices and mathematical anomalies, and exports clean QuickBooks, Xero, and Zoho Books-ready CSV ledgers.
-version: 1.0.0
+version: 1.0.1
 tags:
   - accounting
   - accounts-payable
@@ -11,6 +11,10 @@ tags:
   - gl-classification
   - automation
 author: Mohammad Nazir / Vexora AI
+allowed-tools:
+  - Read
+  - Write
+  - Bash(python3 *)
 ---
 
 # Invoice, Receipt & Bookkeeping Auto-Extractor
@@ -77,3 +81,13 @@ Run the zero-dependency Python 3.10+ CLI (`app.py`):
   `InvoiceNumber,Vendor,InvoiceDate,DueDate,Currency,Subtotal,TaxAmount,Total,GLCategory,MathVerified,AnomalyFlags`
 - **Xero Bills Import (`--format xero`):**
   `*ContactName,InvoiceNumber,InvoiceDate,DueDate,Description,Quantity,UnitAmount,AccountCode,TaxType,Currency`
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Write, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline local Decimal accounting extractor & CSV ledger exporter.
+
+
+
+

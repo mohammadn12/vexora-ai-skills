@@ -363,12 +363,13 @@ def compile_manifest(spec: Dict[str, Any], output_path: pathlib.Path) -> None:
 
 
 def run_self_test() -> None:
-    """Executes a rigorous built-in self-test verifying compilation integrity."""
-    print("[-] Initializing Vexora AI Product Compiler Self-Test...")
-    test_dir = pathlib.Path("./test_dist")
-    test_dir.mkdir(parents=True, exist_ok=True)
+    """Executes an isolated built-in self-test verifying compilation integrity."""
+    import tempfile
 
-    try:
+    print("[-] Initializing Vexora AI Product Compiler Self-Test...")
+    with tempfile.TemporaryDirectory(prefix="vexora_ebook_test_") as td:
+        test_dir = pathlib.Path(td)
+
         # Test eBook Compilation
         ebook_path = test_dir / "ebook.html"
         compile_ebook(DEFAULT_SPEC, ebook_path)
@@ -391,13 +392,7 @@ def run_self_test() -> None:
         assert manifest_data["total_word_count"] > 0, "Word count telemetry is zero."
         print("[+] Telemetry Manifest JSON Compilation Passed.")
 
-        print("\n[SUCCESS] All self-tests passed cleanly with $0.00 infrastructure cost.")
-    finally:
-        # Cleanup test artifacts
-        for p in test_dir.iterdir():
-            p.unlink()
-        test_dir.rmdir()
-        print("[-] Test artifacts successfully purged.")
+        print("\n[SUCCESS] All self-tests passed cleanly in an isolated temp directory ($0.00 cost).")
 
 
 def main() -> None:

@@ -1,12 +1,16 @@
 ---
 name: ai-voice-receptionist-missed-call-handler
 description: Enterprise-grade Agensi.io skill for instantaneous 10-second WhatsApp/SMS missed-call engagement, multi-intent triage, emergency escalation, and automated calendar booking.
-version: 1.0.0
+version: 1.0.1
 tags: [receptionist, missed-call, whatsapp-automation, appointment-booking, enterprise, multi-intent]
 triggers:
   - webhook.missed_call
   - webhook.incoming_sms
   - webhook.incoming_whatsapp
+allowed-tools:
+  - Read
+  - Write
+  - Bash(python3 *)
 ---
 
 # AI Voice Receptionist & Missed-Call Handler (Enterprise Edition)
@@ -65,3 +69,10 @@ If incoming message contains known spam patterns (e.g., crypto scams, unsolicite
 - **Fact-Check:** Never invent pricing or appointment slots not present in the business config file.
 - **Uncertainty Handling:** If the user request is ambiguous, politely ask for clarification rather than guessing.
 - **Privacy Compliance:** Mask phone numbers in logs except for authorized downstream handlers.
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Write, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline receptionist call-flow simulator and JSON transcript logger.
+

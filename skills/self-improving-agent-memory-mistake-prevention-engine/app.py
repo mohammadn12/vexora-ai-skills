@@ -13,13 +13,28 @@ Markdown playbook export, system stats, and an automated 5-test self-test suite.
 import argparse
 import json
 import os
-import shutil
+import re
 import sqlite3
 import sys
 import tempfile
 from contextlib import closing
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+_SECRET_REDACTION_PATTERNS = [
+    re.compile(r"\b(?:sk-(?:live|proj|ant|test)-[A-Za-z0-9_\-]{12,}|gsk_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{25,})\b"),
+    re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9_\-\.]{16,}"),
+    re.compile(r"(?i)((?:api[_-]?key|secret[_-]?key|password|token)\s*[:=]\s*['\"]?)([^'\"\s,;]{6,})"),
+]
+
+
+def _redact_secrets(text: str) -> str:
+    """Redact common API keys, tokens, and passwords before writing to SQLite."""
+    sanitized = str(text)
+    sanitized = _SECRET_REDACTION_PATTERNS[0].sub("[REDACTED_SECRET]", sanitized)
+    sanitized = _SECRET_REDACTION_PATTERNS[1].sub(r"\1[REDACTED_TOKEN]", sanitized)
+    sanitized = _SECRET_REDACTION_PATTERNS[2].sub(r"\1[REDACTED]", sanitized)
+    return sanitized
 
 DEFAULT_DB_PATH = "agent_memory.db"
 DEFAULT_PLAYBOOK_PATH = "PLAYBOOK.md"
@@ -77,6 +92,9 @@ def record_mistake(
     Returns the occurrence count of the prevention rule.
     """
     init_db(db_path)
+    mistake = _redact_secrets(mistake)
+    root_cause = _redact_secrets(root_cause)
+    prevention_rule = _redact_secrets(prevention_rule)
     severity = severity.lower()
     if severity not in ('critical', 'high', 'medium', 'low'):
         severity = 'medium'
@@ -137,6 +155,8 @@ def record_lesson(
     Stores reusable lessons or founder_mandate rules. Returns the new record ID.
     """
     init_db(db_path)
+    topic = _redact_secrets(topic)
+    lesson = _redact_secrets(lesson)
     priority = max(1, min(10, int(priority)))
 
     with closing(get_connection(db_path)) as conn:
@@ -314,81 +334,79 @@ def get_stats(db_path: str = DEFAULT_DB_PATH) -> Dict[str, Any]:
     }
 
 def run_self_test() -> None:
-    """Executes an automated 5-test self-test suite and exits 0 on complete success."""
+    """Executes an automated 5-test self-test suite in an isolated temp directory and exits 0 on complete success."""
     print("[-] Initializing self-test suite in temporary workspace...")
-    temp_dir = tempfile.mkdtemp()
-    test_db = os.path.join(temp_dir, "test_memory.db")
-    test_pb = os.path.join(temp_dir, "TEST_PLAYBOOK.md")
+    with tempfile.TemporaryDirectory(prefix="vexora_mem_test_") as temp_dir:
+        test_db = os.path.join(temp_dir, "test_memory.db")
+        test_pb = os.path.join(temp_dir, "TEST_PLAYBOOK.md")
 
-    try:
-        # Test 1: Database Initialization & Schema
-        print("[Test 1/5] Testing database schema initialization...")
-        init_db(test_db)
-        assert Path(test_db).exists(), "Database file was not created."
-        print("[Test 1/5] PASSED.")
+        try:
+            # Test 1: Database Initialization & Schema
+            print("[Test 1/5] Testing database schema initialization...")
+            init_db(test_db)
+            assert Path(test_db).exists(), "Database file was not created."
+            print("[Test 1/5] PASSED.")
 
-        # Test 2: Mistake Logging & Deduplication
-        print("[Test 2/5] Testing mistake logging and deduplication...")
-        occ1 = record_mistake(
-            category="Database",
-            mistake="Forgot parameterized query",
-            root_cause="Used direct string formatting",
-            prevention_rule="Always use parameterized SQL (?)",
-            severity="high",
-            tags="sql, security",
-            db_path=test_db
-        )
-        assert occ1 == 1, f"Expected 1 occurrence, got {occ1}"
-        
-        # Duplicate occurrence test
-        occ2 = record_mistake(
-            category="Database",
-            mistake="Forgot parameterized query again",
-            root_cause="Habitual string formatting",
-            prevention_rule="Always use parameterized SQL (?)",
-            severity="critical",
-            tags="sql, security",
-            db_path=test_db
-        )
-        assert occ2 == 2, f"Expected 2 occurrences, got {occ2}"
-        print("[Test 2/5] PASSED.")
+            # Test 2: Mistake Logging & Deduplication
+            print("[Test 2/5] Testing mistake logging and deduplication...")
+            occ1 = record_mistake(
+                category="Database",
+                mistake="Forgot parameterized query",
+                root_cause="Used direct string formatting",
+                prevention_rule="Always use parameterized SQL (?)",
+                severity="high",
+                tags="sql, security",
+                db_path=test_db
+            )
+            assert occ1 == 1, f"Expected 1 occurrence, got {occ1}"
 
-        # Test 3: Lesson Storing & Priority Enforcement
-        print("[Test 3/5] Testing lesson creation and priority bounds...")
-        lesson_id = record_lesson(
-            category="Architecture",
-            topic="Zero-Cost Compliance",
-            lesson="Never import paid SDKs; stick to Python stdlib.",
-            priority=15, # Should clamp to 10
-            tags="compliance",
-            db_path=test_db
-        )
-        assert lesson_id > 0, "Invalid lesson ID returned."
-        stats = get_stats(test_db)
-        assert stats["total_lessons"] == 1, f"Expected 1 lesson, got {stats['total_lessons']}"
-        print("[Test 3/5] PASSED.")
+            # Duplicate occurrence test
+            occ2 = record_mistake(
+                category="Database",
+                mistake="Forgot parameterized query again",
+                root_cause="Habitual string formatting",
+                prevention_rule="Always use parameterized SQL (?)",
+                severity="critical",
+                tags="sql, security",
+                db_path=test_db
+            )
+            assert occ2 == 2, f"Expected 2 occurrences, got {occ2}"
+            print("[Test 2/5] PASSED.")
 
-        # Test 4: Intelligent Recall Engine
-        print("[Test 4/5] Testing recall retrieval...")
-        results = recall_memory(query="parameterized SQL", limit=5, db_path=test_db)
-        assert len(results["mistakes"]) == 1, "Failed to recall stored mistake."
-        assert results["mistakes"][0]["severity"] == "critical", "Severity upgrade failed during deduplication."
-        print("[Test 4/5] PASSED.")
+            # Test 3: Lesson Storing & Priority Enforcement
+            print("[Test 3/5] Testing lesson creation and priority bounds...")
+            lesson_id = record_lesson(
+                category="Architecture",
+                topic="Zero-Cost Compliance",
+                lesson="Never import paid SDKs; stick to Python stdlib.",
+                priority=15, # Should clamp to 10
+                tags="compliance",
+                db_path=test_db
+            )
+            assert lesson_id > 0, "Invalid lesson ID returned."
+            stats = get_stats(test_db)
+            assert stats["total_lessons"] == 1, f"Expected 1 lesson, got {stats['total_lessons']}"
+            print("[Test 3/5] PASSED.")
 
-        # Test 5: Markdown Playbook Export
-        print("[Test 5/5] Testing Markdown playbook generation...")
-        pb_path = export_playbook(output_path=test_pb, db_path=test_db)
-        assert Path(pb_path).exists(), "Playbook markdown file not generated."
-        content = Path(pb_path).read_text(encoding="utf-8")
-        assert "Always use parameterized SQL (?)" in content, "Prevention rule missing from playbook export."
-        print("[Test 5/5] PASSED.")
+            # Test 4: Intelligent Recall Engine
+            print("[Test 4/5] Testing recall retrieval...")
+            results = recall_memory(query="parameterized SQL", limit=5, db_path=test_db)
+            assert len(results["mistakes"]) == 1, "Failed to recall stored mistake."
+            assert results["mistakes"][0]["severity"] == "critical", "Severity upgrade failed during deduplication."
+            print("[Test 4/5] PASSED.")
 
-        print("\n[+] ALL 5 SELF-TESTS PASSED SUCCESSFULLY!")
-    except Exception as e:
-        print(f"\n[X] SELF-TEST FAILED: {e}", file=sys.stderr)
-        sys.exit(1)
-    finally:
-        shutil.rmtree(temp_dir, ignore_errors=True)
+            # Test 5: Markdown Playbook Export
+            print("[Test 5/5] Testing Markdown playbook generation...")
+            pb_path = export_playbook(output_path=test_pb, db_path=test_db)
+            assert Path(pb_path).exists(), "Playbook markdown file not generated."
+            content = Path(pb_path).read_text(encoding="utf-8")
+            assert "Always use parameterized SQL (?)" in content, "Prevention rule missing from playbook export."
+            print("[Test 5/5] PASSED.")
+
+            print("\n[+] ALL 5 SELF-TESTS PASSED SUCCESSFULLY!")
+        except Exception as e:
+            print(f"\n[X] SELF-TEST FAILED: {e}", file=sys.stderr)
+            sys.exit(1)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Vexora AI Self-Improving Agent Memory & Mistake-Prevention Engine")

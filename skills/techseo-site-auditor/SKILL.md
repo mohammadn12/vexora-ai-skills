@@ -1,6 +1,10 @@
 ---
 name: techseo-site-auditor
 description: Local technical SEO auditor for HTML, React, and Next.js sites — checks title/meta length, H1 hierarchy, OpenGraph social cards, robots.txt, sitemap.xml, and JSON-LD schema with a 0-100 SEO Score.
+version: 1.0.1
+allowed-tools:
+  - Read
+  - Bash(python3 *)
 ---
 
 # TechSEO Auditor — Technical SEO, Meta & Schema Engine
@@ -30,3 +34,13 @@ Review `technical_seo_score`, `verdict`, and every flagged file.
 1. Fix `HIGH` issues first (`SEO-001` title, `SEO-002` description, `SEO-003` missing/duplicate `<h1>`).
 2. Add **OpenGraph** metadata (`og:title`, `og:description`, `og:image`), **`robots.txt`**, **`sitemap.xml` / `app/sitemap.js`**, and a valid **JSON-LD** `SoftwareApplication` / `Organization` script block.
 3. Re-run `python scripts/seo_audit.py --path .` to confirm `SEO_LAUNCH_READY` (`>= 85/100`).
+
+---
+
+## Security & Privacy Scope
+- **Allowed Tools (Least Privilege):** `Read, Bash(python3 *)`
+- **Execution & Privacy Disclosure:** 100% offline read-only HTML/meta/SEO static auditor.
+
+
+
+
