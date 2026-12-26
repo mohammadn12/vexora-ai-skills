@@ -1,12 +1,12 @@
-# Vexora AI — 58 Production-Ready Free AI Agent Skills
+# Vexora AI — 59 Production-Ready Free AI Agent Skills
 
-A curated open-source collection of **58 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
+A curated open-source collection of **59 zero-cost ($0.00) enterprise AI Agent Skills** (`SKILL.md` + standalone Python/HTML tools) created by **Mohammad Nazir** via **Vexora AI**.
 
 - **Agensi.io Storefront:** https://www.agensi.io/creators/mohammad-nazir
 - **ClawHub Storefront:** https://clawhub.ai/mohammadn12
 - **Install All via skills.sh:** `npx -y skills add mohammadn12/vexora-ai-skills --all -y`
 
-## Included Skills (58)
+## Included Skills (59)
 
 | Skill Folder | Files Included | Spec |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ A curated open-source collection of **58 zero-cost ($0.00) enterprise AI Agent S
 | `context-aware-customer-support-triage-auto-resolver` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/context-aware-customer-support-triage-auto-resolver/SKILL.md) |
 | `contractshield-global-auditor` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/contractshield-global-auditor/SKILL.md) |
 | `cropulse-landing-auditor` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/cropulse-landing-auditor/SKILL.md) |
+| `database-schema-designer-zero-downtime-migration-planner` | README.md, SKILL.md, app.py, workflow.yml | [Open Skill](./skills/database-schema-designer-zero-downtime-migration-planner/SKILL.md) |
 | `datacleanse-csv-catalog-cleaner` | AGENSI-LISTING.md, SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/datacleanse-csv-catalog-cleaner/SKILL.md) |
 | `depupgrade-risk-planner` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/depupgrade-risk-planner/SKILL.md) |
 | `dockerdoc-container-hardener` | SKILL.md, logo.png, logo.svg, scripts/, skill-meta.json | [Open Skill](./skills/dockerdoc-container-hardener/SKILL.md) |
